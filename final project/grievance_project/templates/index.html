@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grievance Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Grievance Portal</h1>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <h2>File Your Grievance</h2>
+            <p>We are here to help you. Please describe your grievance in detail.</p>
+        </section>
+
+        <section class="form-container">
+            <form id="grievanceForm">
+                <div class="form-group">
+                    <label for="grievance">Describe Your Grievance:</label>
+                    <textarea 
+                        id="grievance" 
+                        name="grievance" 
+                        rows="6" 
+                        placeholder="Please describe your issue in detail..."
+                        required>
+                    </textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Grievance</button>
+            </form>
+        </section>
+
+        <section id="loading" class="loading-section" style="display: none;">
+            <div class="spinner"></div>
+            <p>Processing your grievance...</p>
+        </section>
+
+        <section id="successMessage" class="success-section" style="display: none;">
+            <h3>Grievance Submitted Successfully!</h3>
+            <p id="successText"></p>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Grievance Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

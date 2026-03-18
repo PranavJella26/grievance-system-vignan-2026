@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grievance Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Grievance Portal</h1>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="result-container">
+            <h2>Grievance Details</h2>
+            <div class="result-card">
+                <div class="result-item">
+                    <strong>Grievance ID:</strong>
+                    <span>{{ grievance.id }}</span>
+                </div>
+                <div class="result-item">
+                    <strong>Description:</strong>
+                    <span>{{ grievance.description }}</span>
+                </div>
+                <div class="result-item">
+                    <strong>Classified Category:</strong>
+                    <span class="badge badge-info">{{ grievance.category }}</span>
+                </div>
+                <div class="result-item">
+                    <strong>Confidence Score:</strong>
+                    <span>{{ grievance.confidence }}%</span>
+                </div>
+                <div class="result-item">
+                    <strong>Status:</strong>
+                    <span class="badge badge-warning">{{ grievance.status }}</span>
+                </div>
+                <div class="result-item">
+                    <strong>Submitted On:</strong>
+                    <span>{{ grievance.created_at }}</span>
+                </div>
+            </div>
+            <a href="/" class="btn btn-primary">Submit Another Grievance</a>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Grievance Management System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

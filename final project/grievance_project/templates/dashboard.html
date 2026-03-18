@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Grievance Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">Grievance Portal</h1>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section class="dashboard">
+            <h2>Grievance Dashboard</h2>
+            
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3 id="total-count">0</h3>
+                    <p>Total Grievances</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="pending-count">0</h3>
+                    <p>Pending</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="resolved-count">0</h3>
+                    <p>Resolved</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h3>Recent Grievances</h3>
+                <table id="grievancesTable" class="grievances-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Confidence</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for grievance in grievances %}
+                        <tr>
+                            <td>#{{ grievance.id }}</td>
+                            <td>{{ grievance.description[:50] }}...</td>
+                            <td><span class="badge badge-info">{{ grievance.category }}</span></td>
+                            <td><span class="badge {% if grievance.status == 'Resolved' %}badge-success{% else %}badge-warning{% endif %}">{{ grievance.status }}</span></td>
+                            <td>{{ grievance.confidence }}%</td>
+                            <td>{{ grievance.created_at }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Grievance Management System. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

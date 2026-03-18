@@ -1,0 +1,6 @@
+id,grievance_description,category,status
+1,Issue with water supply,Infrastructure,Resolved
+2,Road maintenance needed,Infrastructure,Pending
+3,Street light not working,Infrastructure,Resolved
+4,Complaint about noise pollution,Environment,Pending
+5,Poor waste management,Environment,Resolved
